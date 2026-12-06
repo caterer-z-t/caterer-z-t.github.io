@@ -7,9 +7,13 @@
   title: About
   icon: fa-about
 
-- url: /projects_map/
-  title: Projects
-  icon: fa-projects
+- url: /map/
+  title: Map
+  icon: fa-map-pin
+
+# - url: /projects_map/
+#   title: Projects
+#   icon: fa-projects
 
 # - url: /publications/
 #   title: Publications

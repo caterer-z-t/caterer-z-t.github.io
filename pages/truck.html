@@ -1,0 +1,88 @@
+---
+layout: fullscreen
+title: Truck Playground
+permalink: /truck/
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/truck/style.css' | relative_url }}">
+
+<div id="loading"><span id="loading-text">Warming up the engine…</span></div>
+
+<!-- where each glowing zone on the island sends you -->
+<div id="zone-links" hidden
+     data-about="{{ '/about/' | relative_url }}"
+     data-cv="{{ '/cv/' | relative_url }}"
+     data-map="{{ '/map/' | relative_url }}"
+     data-koda="{{ '/koda/' | relative_url }}"
+     data-more="{{ '/more/' | relative_url }}"></div>
+
+<a id="back" href="{{ '/more/' | relative_url }}">← More</a>
+
+<div id="buttons">
+    <button id="btn-paint" title="Change paint (P)" aria-label="Change paint">🎨</button>
+    <button id="btn-reset" title="Back to start" aria-label="Back to start">↺</button>
+    <button id="btn-help" title="Controls (H)" aria-label="Controls">?</button>
+</div>
+
+<div id="help">
+    <h3>Controls</h3>
+    <ul>
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows <span>drive</span></li>
+        <li><kbd>Space</kbd> <span>handbrake / drift</span></li>
+        <li><kbd>Shift</kbd> <span>boost</span></li>
+        <li><kbd>Enter</kbd> <span>visit a glowing spot</span></li>
+        <li><kbd>R</kbd> <span>flip upright</span></li>
+        <li><kbd>P</kbd> <span>paint job</span></li>
+        <li><kbd>Scroll</kbd> / drag <span>zoom / rotate</span></li>
+    </ul>
+</div>
+
+<div id="hud">
+    <div id="speed"><span id="speed-val">0</span><small>mph</small></div>
+    <div id="speed-bar"><i></i></div>
+</div>
+<div id="prompt"></div>
+<div id="flip-hint">Stuck? Press <kbd>R</kbd> to flip upright</div>
+
+<div id="overlay">
+    <h1>Zach's Playground</h1>
+    <p class="big">click to start</p>
+    <p class="small">drive around, knock stuff over, visit the glowing spots</p>
+    <div class="keys">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive</span>
+        <span><kbd>Space</kbd> drift</span>
+        <span><kbd>Shift</kbd> boost</span>
+        <span><kbd>H</kbd> help</span>
+    </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+    "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js",
+    "{{ '/assets/js/truck/world.js' | relative_url }}": "{{ '/assets/js/truck/world.js' | relative_url }}?v={{ site.time | date: '%s' }}",
+    "{{ '/assets/js/truck/physics.js' | relative_url }}": "{{ '/assets/js/truck/physics.js' | relative_url }}?v={{ site.time | date: '%s' }}",
+    "{{ '/assets/js/truck/truckModel.js' | relative_url }}": "{{ '/assets/js/truck/truckModel.js' | relative_url }}?v={{ site.time | date: '%s' }}",
+    "{{ '/assets/js/truck/vehicle.js' | relative_url }}": "{{ '/assets/js/truck/vehicle.js' | relative_url }}?v={{ site.time | date: '%s' }}",
+    "{{ '/assets/js/truck/fx.js' | relative_url }}": "{{ '/assets/js/truck/fx.js' | relative_url }}?v={{ site.time | date: '%s' }}"
+  }
+}
+</script>
+
+<script>
+// Surface any load/runtime error on screen instead of a silent blank page
+function _showLoadError(msg) {
+    var el = document.getElementById('loading-text');
+    var box = document.getElementById('loading');
+    if (el && box && !box.classList.contains('done')) el.textContent = 'Error: ' + msg;
+}
+window.addEventListener('error', function (e) { _showLoadError(e.message || String(e)); });
+window.addEventListener('unhandledrejection', function (e) { _showLoadError(String(e.reason)); });
+</script>
+
+<script type="module" src="{{ '/assets/js/truck/main.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

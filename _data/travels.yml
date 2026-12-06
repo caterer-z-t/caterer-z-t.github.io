@@ -1,0 +1,19 @@
+# Each entry is a Google Maps "list" you've built up of pins for a trip/place.
+# To add a new one: go to the list in Google Maps -> Share -> copy the link, then
+# add an entry below. `desc` is optional.
+#
+# - title: "Italy"
+#   url: "https://maps.app.goo.gl/xxxxxxxxxxxx"
+#   desc: "Rome, Florence, and the coast"
+
+- title: "Trip 1"
+  url: "https://maps.app.goo.gl/o8bCLC1ez1ySvxQz7"
+  desc: ""
+
+- title: "Trip 2"
+  url: "https://maps.app.goo.gl/3JVPzZrPcRxjydox8"
+  desc: ""
+
+- title: "Trip 3"
+  url: "https://maps.app.goo.gl/GE6U5ncwFh4x2JTM8"
+  desc: ""

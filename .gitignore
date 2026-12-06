@@ -4,3 +4,6 @@ _site
 .jekyll-metadata
 vendor
 .claude
+
+# personal Google Takeout export - contains home/work address and saved places, never publish
+assets/takeout/

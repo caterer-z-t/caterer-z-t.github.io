@@ -1,0 +1,20 @@
+---
+layout: default
+title: Map
+permalink: /map/
+---
+
+<h1>Map</h1>
+<p>Places I've traveled, eaten, and explored — pinned on Google Maps as I go. Tap a trip to open its map.</p>
+
+<div class="more-grid">
+    {% for trip in site.data.travels %}
+    <a href="{{ trip.url }}" class="more-card" target="_blank" rel="noopener">
+        <svg viewBox="0 0 384 512"><use xlink:href="#fa-map-pin"></use></svg>
+        <span class="more-card-title">{{ trip.title }}</span>
+        {% if trip.desc and trip.desc != "" %}
+        <span class="more-card-desc">{{ trip.desc }}</span>
+        {% endif %}
+    </a>
+    {% endfor %}
+</div>

@@ -1,0 +1,25 @@
+%% Donut chart: each slice is {start angle}{end angle}{shade}; 1% = 3.6 degrees
+% No bullet markers in this section
+\begingroup\prefixmarker{}
+\begin{rubric}{My Time}
+\entry*[]%
+\begin{minipage}[c]{0.32\linewidth}
+\begin{tikzpicture}
+  \foreach \a/\b/\c/\l in {90/-36/100/A, -36/-108/80/B, -108/-162/62/C, -162/-198/46/D, -198/-234/32/E, -234/-270/18/F} {
+    \fill[MarkerColour!\c!white, draw=white, line width=1.5pt] (0,0) -- (\a:1.7) arc (\a:\b:1.7) -- cycle;
+    \node[circle, fill=MarkerColour!80!black, text=white, font=\sffamily\scriptsize\bfseries, inner sep=1pt, minimum size=1.3em]
+      at ({(\a+\b)/2}:2.1) {\l};
+  }
+  \fill[white] (0,0) circle (0.9);
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}[c]{0.66\linewidth}
+  \circled{A}\enspace Writing code that eventually works\par\smallskip
+  \circled{B}\enspace Waiting for that code to run\par\smallskip
+  \circled{C}\enspace Walking Koda\par\smallskip
+  \circled{D}\enspace Volunteering\par\smallskip
+  \circled{E}\enspace Practising French on people who didn't ask\par\smallskip
+  \circled{F}\enspace Thanking the NIH
+\end{minipage}
+\end{rubric}
+\endgroup

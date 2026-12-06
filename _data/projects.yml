@@ -155,3 +155,20 @@ locations:
         type: "poster"
 
 
+
+  # Manly, NSW, Australia (GeneMappers 2026)
+  - city: "Manly, NSW, Australia"
+    lat: -33.815941947857034
+    lon: 151.28850803266866
+    entries:
+      - category: "research_presentation"
+        name: "GeneMappers 2026 Presentation"
+        date: "2026"
+        type: "talk"
+        url: "https://drive.google.com/file/d/1XpkZ4fptNPaRy3bl1N1y2R30m-GcP0UB/view?usp=sharing"
+
+      - category: "poster_presentation"
+        name: "GeneMappers 2026 Poster"
+        date: "2026"
+        type: "poster"
+        url: "https://drive.google.com/file/d/1d6iB6N7tvybrHTI7LJwBOSJsxJgmSOox/view?usp=sharing"
